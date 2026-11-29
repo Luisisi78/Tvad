@@ -1,0 +1,8 @@
+COMPILAR (sin instalar nada):
+1. Crea un repo en github.com y sube esta carpeta (incluida .github).
+2. Pestaña Actions > build > Run workflow. En ~3 min descarga el APK en "Artifacts".
+3. Instala en la TV con adb: adb connect IP_TV && adb install app-release.apk
+   (o con Send Files to TV / USB).
+
+CONTROL: flechas = mover cursor, OK = clic, Atras = volver,
+Menu (o flecha arriba al tope de la pagina) = barra de URL/botones.
