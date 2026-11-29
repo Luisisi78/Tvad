@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.tvadblock'
+  compileSdk 34
+  defaultConfig { applicationId 'com.tvadblock'; minSdk 21; targetSdk 34; versionCode 1; versionName '1.0' }
+  signingConfigs { ci { storeFile file('ci.jks'); storePassword 'android'; keyAlias 'key'; keyPassword 'android' } }
+  buildTypes { release {
+    minifyEnabled true; shrinkResources true
+    proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    signingConfig file('ci.jks').exists() ? signingConfigs.ci : signingConfigs.debug
+  } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
